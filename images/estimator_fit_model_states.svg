@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+<title id="title">Estimator, fit(), and learned model states</title>
+<desc id="desc">Training data and targets feed the learning algorithm, which sets model states. The fitted estimator uses these states to predict or transform data.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="black"/></marker></defs>
+<rect width="1200" height="780" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="black" text-anchor="middle">
+<text x="600" y="64" font-size="36" font-weight="bold">Estimator, fit(), and learned model states</text>
+<text x="600" y="112" font-size="23">In scikit-learn, an object that has a fit() method is called an estimator.</text>
+<g fill="white" stroke="black" stroke-width="2.5">
+<rect x="32" y="242" width="230" height="95" rx="12"/>
+<rect x="32" y="389" width="230" height="108" rx="12"/>
+<rect x="340" y="170" width="408" height="390" rx="15"/>
+<rect x="363" y="247" width="362" height="108" rx="10"/>
+<rect x="363" y="403" width="362" height="112" rx="10"/>
+<rect x="830" y="272" width="333" height="92" rx="12"/>
+<rect x="783" y="449" width="184" height="112" rx="12"/>
+<rect x="982" y="449" width="184" height="112" rx="12"/>
+<rect x="32" y="655" width="1134" height="85" rx="12"/>
+</g>
+<g stroke="black" stroke-width="2.5" fill="none" stroke-linejoin="round">
+<path d="M262 289 H299 V301 H340" marker-end="url(#a)"/>
+<path d="M262 443 H299 V301"/>
+<path d="M544 355 V403" marker-end="url(#a)"/>
+<path d="M748 318 H830" marker-end="url(#a)"/>
+<path d="M996.5 364 V410 H875 V449" marker-end="url(#a)"/>
+<path d="M996.5 410 H1074 V449" marker-end="url(#a)"/>
+</g>
+<g font-weight="bold" font-size="24">
+<text x="147" y="280">Training data</text><text x="147" y="310" font-family="monospace" font-size="22">X_train</text>
+<text x="147" y="425">Training target</text><text x="147" y="454" font-family="monospace" font-size="22">y_train</text>
+<text x="544" y="207" font-size="32">fit()</text>
+<text x="544" y="278">1. Learning algorithm</text>
+<text x="544" y="435">2. Model states</text>
+<text x="996.5" y="310" font-size="27">Fitted estimator</text>
+<text x="875" y="487" font-size="25">predict()</text><text x="1074" y="487" font-size="25">transform()</text>
+</g>
+<g font-size="19">
+<text x="147" y="479" font-size="16">When required</text>
+<text x="544" y="232">Two main elements</text>
+<text x="544" y="310">Learns from training data</text><text x="544" y="334">and target (when required)</text>
+<text x="594" y="385" font-size="16">sets</text>
+<text x="544" y="468">Stores learned information</text><text x="544" y="493" font-size="17">e.g. coefficients or statistics</text>
+<text x="996.5" y="339">Contains learned model states</text>
+<text x="875" y="518">Classifiers and</text><text x="875" y="541">regressors</text>
+<text x="1074" y="530">Transformers</text>
+<text x="975" y="593" font-size="17">Use learned states on input data</text>
+<text x="599" y="690" font-size="22">Both the learning algorithm and the type of model states</text>
+<text x="599" y="718" font-size="22">are specific to each type of model.</text>
+</g></g></svg>
