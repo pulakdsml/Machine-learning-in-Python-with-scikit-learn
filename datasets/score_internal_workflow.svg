@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="760" viewBox="0 0 960 760" role="img" aria-labelledby="title desc">
+<title id="title">Internal workflow of score() in scikit-learn</title>
+<desc id="desc">A fitted classifier automatically calls predict on test features, compares the predicted labels with actual labels using accuracy_score, and returns accuracy.</desc>
+<defs>
+ <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="black"/></marker>
+ <style>text{font-family:Arial,Helvetica,sans-serif;fill:#000;text-anchor:middle}.title{font-size:32px;font-weight:bold}.subtitle{font-size:16px}.heading{font-size:22px;font-weight:bold}.body{font-size:17px}.code{font-family:Consolas,'DejaVu Sans Mono',monospace;font-size:18px}.node{fill:#fff;stroke:#000;stroke-width:2}.arrow{fill:none;stroke:#000;stroke-width:2;marker-end:url(#arrow)}.note{font-size:15px}</style>
+</defs>
+<rect width="960" height="760" fill="white"/>
+<text x="480" y="44" class="title">Internal workflow of score()</text>
+<text x="480" y="70" class="subtitle">Scikit-learn · Standard classifier · Already fitted model</text>
+<!-- user call -->
+<rect class="node" x="205" y="91" width="550" height="73" rx="10"/>
+<text x="480" y="118" class="heading">User calls</text>
+<text x="480" y="146" class="code">model.score(data_test, target_test)</text>
+<path class="arrow" d="M480 164 V219"/>
+<!-- internal boundary -->
+<rect x="35" y="187" width="890" height="411" rx="13" fill="none" stroke="#000" stroke-width="1.6" stroke-dasharray="7 6"/>
+<rect x="56" y="175" width="365" height="25" fill="white"/>
+<text x="238" y="193" class="subtitle" font-weight="bold">Internal operations (automatically executed)</text>
+<!-- predict -->
+<rect class="node" x="267" y="220" width="426" height="99" rx="9"/>
+<text x="480" y="247" class="heading">1. Generate predictions</text>
+<text x="480" y="275" class="code">y_pred = model.predict(data_test)</text>
+<text x="480" y="301" class="body">Uses previously learned model states</text>
+<rect class="node" x="60" y="233" width="177" height="72" rx="8"/>
+<text x="148.5" y="261" class="body" font-weight="bold">Test features</text>
+<text x="148.5" y="285" class="code">data_test</text>
+<path class="arrow" d="M237 269 H267"/>
+<!-- prediction -->
+<path class="arrow" d="M480 319 V350"/>
+<rect class="node" x="325" y="351" width="310" height="56" rx="8"/>
+<text x="480" y="374" class="body" font-weight="bold">Predicted labels</text>
+<text x="480" y="395" class="code">y_pred</text>
+<path class="arrow" d="M480 407 V441"/>
+<!-- compare -->
+<rect class="node" x="267" y="442" width="426" height="90" rx="9"/>
+<text x="480" y="469" class="heading">2. Calculate accuracy</text>
+<text x="480" y="496" class="code">accuracy_score(target_test, y_pred)</text>
+<text x="480" y="519" class="body">Correct predictions / Total predictions</text>
+<rect class="node" x="60" y="451" width="177" height="72" rx="8"/>
+<text x="148.5" y="479" class="body" font-weight="bold">Actual labels</text>
+<text x="148.5" y="503" class="code">target_test</text>
+<path class="arrow" d="M237 487 H267"/>
+<path class="arrow" d="M480 532 V549"/>
+<rect class="node" x="325" y="550" width="310" height="35" rx="7"/>
+<text x="480" y="574" class="body" font-weight="bold">3. Return accuracy</text>
+<path class="arrow" d="M480 585 V623"/>
+<!-- output -->
+<rect class="node" x="280" y="624" width="400" height="78" rx="10"/>
+<text x="480" y="647" class="body" font-weight="bold">Example output</text>
+<text x="480" y="676" class="heading">0.82 = 82% accuracy</text>
+<text x="480" y="693" class="note">Illustrative result</text>
+<text x="480" y="735" class="note">score() evaluates the fitted model; it does not retrain it or expose y_pred as a variable.</text>
+</svg>
